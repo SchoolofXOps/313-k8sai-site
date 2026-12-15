@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Kubernetes for AI Infrastructure &amp; Platform Engineering Bootcamp — Module 3: Kubernetes as the AI Platform</title>
+<title>AI Platform Engineering with Kubernetes — Module 3: Kubernetes as the AI Platform</title>
 <!-- The asset sentinel: the Slides component and the asset gate both read it. -->
 <meta name="x313-asset" content="deck">
 
@@ -167,93 +167,18 @@ footer, header, hgroup, main, menu, nav, section {
 </svg>
 
 <!-- Exactly one deck-level provenance element, outside every slide (STANDARDS.md C2). -->
-<p class="deck-prov" data-x313-provenance>Deck provenance: the lab results in this deck come from the course’s own Module 3 lab run 1 and deep-dive run 1 of 2026-11-12 on one laptop (a fresh grid-core at SIZE=8 with no addons on kind v0.33.0, Kubernetes v1.37.0, Apple M1 Pro through a Rancher Desktop VM with 5 CPUs). Checklist and release facts are read from the pinned upstream artifacts each slide names; the graded entries are generated from docs/landscape.yaml.</p>
+<p class="deck-prov" data-x313-provenance>Deck provenance: the lab results in this deck come from the course’s own Module 3 lab run 3 of 2026-11-18 and deep-dive run 1 of 2026-11-12 on one laptop (a fresh grid-core at SIZE=8 with no addons on kind v0.33.0, Kubernetes v1.37.0, Apple M1 Pro through a Rancher Desktop VM with 5 CPUs). Checklist and release facts are read from the pinned upstream artifacts each slide names; the graded entries are generated from docs/landscape.yaml.</p>
 <div class="reveal"><div class="slides">
 
 <section>
-  <p class="kicker">MODULE 3 &nbsp;·&nbsp; KUBERNETES FOR AI INFRASTRUCTURE &amp; PLATFORM ENGINEERING</p>
+  <p class="kicker">MODULE 3 &nbsp;·&nbsp; AI PLATFORM ENGINEERING WITH KUBERNETES</p>
   <h2 class="t">Module map: Kubernetes as the AI platform</h2>
-  <p class="s">why Kubernetes, which projects, and what AI-ready means</p>
-<svg viewBox="0 0 1100 300" role="img" aria-label="The module map: eight numbered boxes in watched order. One, how Kubernetes grew five additions for AI workloads. Two, the lab, drawn dashed: an audit of a base cluster and three documents. Three, where the upstream work happens. Four, the alternatives and when Kubernetes is the wrong answer. Five, the AI conformance programme: platforms, not people. Six, the ecosystem graded by evidence. Seven, the platform design document. Eight, the confidential-workload brief and who owns each mechanism.">
-<g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="20" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="52" cy="56" r="20"/></g><text x="52" y="64" text-anchor="middle" class="num">1</text><text x="160" y="90" text-anchor="middle" class="lbl-b">History</text><text x="145" y="122" text-anchor="middle" class="lbl-g">five additions to the core</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="10 7"><rect x="290" y="20" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="322" cy="56" r="20"/></g><text x="322" y="64" text-anchor="middle" class="num">2</text><text x="430" y="90" text-anchor="middle" class="lbl-b">Lab</text><text x="415" y="122" text-anchor="middle" class="lbl-g">an audit, three documents</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="560" y="20" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="592" cy="56" r="20"/></g><text x="592" y="64" text-anchor="middle" class="num">3</text><text x="700" y="90" text-anchor="middle" class="lbl-b">Upstream</text><text x="685" y="122" text-anchor="middle" class="lbl-g">SIGs, KEPs, feature gates</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="830" y="20" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="862" cy="56" r="20"/></g><text x="862" y="64" text-anchor="middle" class="num">4</text><text x="970" y="90" text-anchor="middle" class="lbl-b">Alternatives</text><text x="955" y="122" text-anchor="middle" class="lbl-g">and when Kubernetes is wrong</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="160" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="52" cy="196" r="20"/></g><text x="52" y="204" text-anchor="middle" class="num">5</text><text x="160" y="230" text-anchor="middle" class="lbl-b">Conformance</text><text x="145" y="262" text-anchor="middle" class="lbl-g">platforms, not people</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="290" y="160" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="322" cy="196" r="20"/></g><text x="322" y="204" text-anchor="middle" class="num">6</text><text x="430" y="230" text-anchor="middle" class="lbl-b">Graded entries</text><text x="415" y="262" text-anchor="middle" class="lbl-g">three marks, by evidence</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="560" y="160" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="592" cy="196" r="20"/></g><text x="592" y="204" text-anchor="middle" class="num">7</text><text x="700" y="230" text-anchor="middle" class="lbl-b">Design document</text><text x="685" y="262" text-anchor="middle" class="lbl-g">tenants, layers, owners</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="830" y="160" width="250" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="862" cy="196" r="20"/></g><text x="862" y="204" text-anchor="middle" class="num">8</text><text x="970" y="230" text-anchor="middle" class="lbl-b">Confidential, owners</text><text x="955" y="262" text-anchor="middle" class="lbl-g">a brief, and who owns what</text>
+  <p class="s">four videos and a lab: audit a cluster, read what it adds up to</p>
+<svg viewBox="0 0 1100 300" role="img" aria-label="The module map: five numbered boxes in watched order. One, reading feature maturity: gates, stages and defaults. Two, the lab, drawn dashed: an audit of a base cluster and a finished gap report to read. Three, when not to use Kubernetes: Slurm, Ray and managed platforms. Four, AI conformance: platforms, not people. Five, a platform design: tenants, layers and owners.">
+<g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="20" width="320" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="52" cy="56" r="20"/></g><text x="52" y="64" text-anchor="middle" class="num">1</text><text x="200" y="90" text-anchor="middle" class="lbl-b">Maturity</text><text x="190" y="122" text-anchor="middle" class="lbl-g">gates, stages, defaults</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="10 7"><rect x="390" y="20" width="320" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="422" cy="56" r="20"/></g><text x="422" y="64" text-anchor="middle" class="num">2</text><text x="570" y="90" text-anchor="middle" class="lbl-b">Lab</text><text x="560" y="122" text-anchor="middle" class="lbl-g">an audit, a gap report to read</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="760" y="20" width="320" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="792" cy="56" r="20"/></g><text x="792" y="64" text-anchor="middle" class="num">3</text><text x="940" y="90" text-anchor="middle" class="lbl-b">Not Kubernetes</text><text x="930" y="122" text-anchor="middle" class="lbl-g">Slurm, Ray, managed</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="205" y="160" width="320" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="237" cy="196" r="20"/></g><text x="237" y="204" text-anchor="middle" class="num">4</text><text x="385" y="230" text-anchor="middle" class="lbl-b">Conformance</text><text x="375" y="262" text-anchor="middle" class="lbl-g">platforms, not people</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="575" y="160" width="320" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="607" cy="196" r="20"/></g><text x="607" y="204" text-anchor="middle" class="num">5</text><text x="755" y="230" text-anchor="middle" class="lbl-b">Design</text><text x="745" y="262" text-anchor="middle" class="lbl-g">tenants, layers, owners</text>
 </svg>
   <p class="credit"><b>Gourav Shah</b> &nbsp;·&nbsp; School of DevOps &amp; AI</p>
   <div class="pageno">M3·01</div>
-</section>
-
-<section class="divider">
-  <h2 class="t">How Kubernetes became the substrate for AI</h2>
-  <p class="s">five additions, one per thing AI workloads broke</p>
-  <div class="pageno">M3·02</div>
-</section>
-
-<section>
-  <h2 class="t">Assumptions AI workloads break</h2>
-  <p class="s">built for web services; AI work needs the opposite</p>
-<table class="cmp big">
-<tr><th>Assumption</th><th>A web service</th><th>A training or inference job</th></tr>
-<tr><td>State</td><td>stateless; starts in seconds</td><td>carries state: a model loaded into memory, or a training run’s progress</td></tr>
-<tr><td>Copies</td><td>identical copies through a <code>Deployment</code></td><td>workers with distinct roles and devices</td></tr>
-<tr><td>Placement</td><td>any node will do</td><td>only nodes with the right device, often next to each other</td></tr>
-<tr><td>Start</td><td>each Pod starts on its own</td><td>the whole group starts together, or not at all</td></tr>
-</table>
-  <div class="pageno">M3·03</div>
-</section>
-
-<section>
-  <h2 class="t">Five additions, in the order they arrived</h2>
-  <p class="s">each one answers the limit of the one before</p>
-<svg viewBox="0 0 1100 260" role="img" aria-label="Five boxes in a row, revealed one at a time. Device plugins and extended resources, a count per node. Then, because jobs need more than a Job, operators with a CRD per framework. Then, because teams compete for devices, queueing: a second scheduler, or admission control. Then, because devices are not alike, Dynamic Resource Allocation, devices by attribute at resource.k8s.io/v1. Then, because groups must start together, Workload and PodGroup at scheduling.k8s.io/v1beta1.">
-<g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="50" width="190" height="120" rx="12"/></g><text x="115" y="92" text-anchor="middle" class="lbl-b">Device plugins</text><text x="115" y="122" text-anchor="middle" class="lbl-sm">a count per node</text><text x="115" y="152" text-anchor="middle" class="lbl-sm">extended resources</text><g class="fragment"><g><path d="M210,110 L237,110" class="ar" marker-end="url(#ah)"/><text x="223" y="214" text-anchor="middle" class="lbl-g">jobs need more</text><text x="223" y="236" text-anchor="middle" class="lbl-g">than a Job</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="237" y="50" width="190" height="120" rx="12"/></g><text x="332" y="92" text-anchor="middle" class="lbl-b">Operators</text><text x="332" y="122" text-anchor="middle" class="lbl-sm">a CRD per framework</text><text x="332" y="152" text-anchor="middle" class="lbl-sm">Kubeflow and others</text></g><g class="fragment"><g><path d="M427,110 L454,110" class="ar" marker-end="url(#ah)"/><text x="440" y="214" text-anchor="middle" class="lbl-g">teams compete</text><text x="440" y="236" text-anchor="middle" class="lbl-g">for devices</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="454" y="50" width="190" height="120" rx="12"/></g><text x="549" y="92" text-anchor="middle" class="lbl-b">Queueing</text><text x="549" y="122" text-anchor="middle" class="lbl-sm">a second scheduler,</text><text x="549" y="152" text-anchor="middle" class="lbl-sm">or admission control</text></g><g class="fragment"><g><path d="M644,110 L671,110" class="ar" marker-end="url(#ah)"/><text x="657" y="214" text-anchor="middle" class="lbl-g">devices are</text><text x="657" y="236" text-anchor="middle" class="lbl-g">not alike</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="671" y="50" width="190" height="120" rx="12"/></g><text x="766" y="92" text-anchor="middle" class="lbl-b">DRA</text><text x="766" y="122" text-anchor="middle" class="lbl-sm">devices by attribute</text><text x="766" y="152" text-anchor="middle" class="lbl-sm">resource.k8s.io/v1</text></g><g class="fragment"><g><path d="M861,110 L888,110" class="ar" marker-end="url(#ah)"/><text x="874" y="214" text-anchor="middle" class="lbl-g">groups must</text><text x="874" y="236" text-anchor="middle" class="lbl-g">start together</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="888" y="50" width="190" height="120" rx="12"/></g><text x="983" y="92" text-anchor="middle" class="lbl-b">PodGroup</text><text x="983" y="122" text-anchor="middle" class="lbl-sm">groups placed as one</text><text x="983" y="152" text-anchor="middle" class="lbl-sm">scheduling.k8s.io/v1beta1</text></g>
-</svg>
-  <div class="pageno">M3·04</div>
-</section>
-
-<section>
-  <h2 class="t">Devices by count, then by attribute</h2>
-  <p class="s">from how many to what it is</p>
-<svg viewBox="0 0 1100 330" role="img" aria-label="Two panels. Left, by count: a device plugin writes an integer, nvidia.com/gpu 8, to the Node’s allocatable; a Pod asks for one; kube-scheduler subtracts one from the count. Right, by attribute: a driver publishes devices with their attributes in a ResourceSlice; a ResourceClaim selects on attributes; kube-scheduler allocates a matching device from the slice.">
-<text x="270" y="28" text-anchor="middle" class="lbl-b">by count</text><text x="830" y="28" text-anchor="middle" class="lbl-b">by attribute</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="60" width="180" height="70" rx="12"/></g><text x="110" y="102" text-anchor="middle" class="lbl">device plugin</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="340" y="60" width="200" height="70" rx="12"/></g><text x="440" y="90" text-anchor="middle" class="lbl">Node allocatable</text><text x="440" y="116" text-anchor="middle" class="lbl-sm">nvidia.com/gpu: 8</text><g><path d="M200,95 L340,95" class="ar" marker-end="url(#ah)"/><text x="270" y="82" text-anchor="middle" class="lbl-g">writes</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="220" width="180" height="70" rx="12"/></g><text x="110" y="262" text-anchor="middle" class="lbl">Pod: limit 1</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="340" y="220" width="200" height="70" rx="12"/></g><text x="440" y="262" text-anchor="middle" class="lbl">kube-scheduler</text><g><path d="M200,255 L340,255" class="ar" marker-end="url(#ah)"/><text x="270" y="242" text-anchor="middle" class="lbl-g">asks for one</text></g><g><path d="M440,220 L440,130" class="ar" marker-end="url(#ah)"/><text x="495" y="180" text-anchor="middle" class="lbl-g">subtracts one</text></g><path d="M560,10 L560,320" fill="none" stroke="#bdbdbd" stroke-width="2" stroke-dasharray="6 8"/><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="580" y="60" width="180" height="70" rx="12"/></g><text x="670" y="102" text-anchor="middle" class="lbl">driver</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="900" y="60" width="180" height="70" rx="12"/></g><text x="990" y="90" text-anchor="middle" class="lbl">ResourceSlice</text><text x="990" y="116" text-anchor="middle" class="lbl-sm">devices, attributes</text><g><path d="M760,95 L900,95" class="ar" marker-end="url(#ah)"/><text x="830" y="82" text-anchor="middle" class="lbl-g">publishes</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="580" y="220" width="180" height="70" rx="12"/></g><text x="670" y="250" text-anchor="middle" class="lbl">ResourceClaim</text><text x="670" y="276" text-anchor="middle" class="lbl-sm">selects on attributes</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="900" y="220" width="180" height="70" rx="12"/></g><text x="990" y="262" text-anchor="middle" class="lbl">kube-scheduler</text><g><path d="M760,255 L900,255" class="ar" marker-end="url(#ah)"/><text x="830" y="242" text-anchor="middle" class="lbl-g">by attribute</text></g><g><path d="M990,220 L990,130" class="ar" marker-end="url(#ah)"/><text x="1045" y="180" text-anchor="middle" class="lbl-g">allocates</text></g>
-</svg>
-  <p class="note">Dynamic Resource Allocation: GA in Kubernetes 1.34, API <code>resource.k8s.io/v1</code>.</p>
-  <div class="pageno">M3·05</div>
-</section>
-
-<section>
-  <h2 class="t">Group scheduling in the core is gated</h2>
-  <p class="s">read the gate’s default before you plan on it</p>
-<svg viewBox="0 0 1100 330" role="img" aria-label="Workload and PodGroup objects at scheduling.k8s.io/v1beta1 are served only if the GenericWorkload feature gate is on; the gate is beta and off by default in Kubernetes 1.37; when it is on, kube-scheduler places the group all at once or not at all. Below the gate, two cases: most clusters keep the default, so the API is not served; the course’s base cluster turns the gate on, so the lab can read the API.">
-<g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="30" width="300" height="100" rx="12"/></g><text x="170" y="70" text-anchor="middle" class="lbl">Workload, PodGroup</text><text x="170" y="98" text-anchor="middle" class="lbl-sm">scheduling.k8s.io/v1beta1</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="400" y="30" width="300" height="100" rx="12"/></g><text x="550" y="70" text-anchor="middle" class="lbl">GenericWorkload gate</text><text x="550" y="98" text-anchor="middle" class="lbl-sm">beta, off by default in 1.37</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="780" y="30" width="300" height="100" rx="12"/></g><text x="930" y="62" text-anchor="middle" class="lbl">kube-scheduler</text><text x="930" y="88" text-anchor="middle" class="lbl-sm">places the group at once,</text><text x="930" y="114" text-anchor="middle" class="lbl-sm">or not at all</text><g><path d="M320,80 L400,80" class="ar" marker-end="url(#ah)"/><text x="360" y="66" text-anchor="middle" class="lbl-g">served if</text></g><g><path d="M700,80 L780,80" class="ar" marker-end="url(#ah)"/><text x="740" y="66" text-anchor="middle" class="lbl-g">when on</text></g><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="260" y="220" width="280" height="90" rx="12"/></g><text x="400" y="256" text-anchor="middle" class="lbl">most clusters</text><text x="400" y="284" text-anchor="middle" class="lbl-sm">default off: API not served</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="600" y="220" width="300" height="90" rx="12"/></g><text x="750" y="256" text-anchor="middle" class="lbl">the course’s base cluster</text><text x="750" y="284" text-anchor="middle" class="lbl-sm">turned on: read it in the lab</text><g><path d="M520,130 L420,220" class="ar" marker-end="url(#ah)"/><text x="440" y="172" text-anchor="middle" class="lbl-g">default</text></g><g><path d="M580,130 L700,220" class="ar" marker-end="url(#ah)"/><text x="690" y="172" text-anchor="middle" class="lbl-g">turned on</text></g>
-</svg>
-  <div class="pageno">M3·06</div>
-</section>
-
-<section>
-  <h2 class="t">Lab: audit, then write three documents</h2>
-  <p class="s">nothing is installed; every probe is read-only</p>
-<svg viewBox="0 0 1100 300" role="img" aria-label="Six lab parts revealed one at a time: create the base cluster from your repository with no addons; read the 15 requirements of the 1.37 checklist; audit the cluster read-only, one verdict per item; write the gap report; write the platform design document; grade six entries from their artifacts.">
-<g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="54" cy="56" r="20"/></g><text x="54" y="64" text-anchor="middle" class="num">1</text><text x="200" y="86" text-anchor="middle" class="lbl-b">Create the cluster</text><text x="190" y="120" text-anchor="middle" class="lbl-g">base profile, no addons</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="414" cy="56" r="20"/></g><text x="414" y="64" text-anchor="middle" class="num">2</text><text x="560" y="86" text-anchor="middle" class="lbl-b">Read the checklist</text><text x="550" y="120" text-anchor="middle" class="lbl-g">15 requirements, 1.37</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="774" cy="56" r="20"/></g><text x="774" y="64" text-anchor="middle" class="num">3</text><text x="920" y="86" text-anchor="middle" class="lbl-b">Audit, read-only</text><text x="910" y="120" text-anchor="middle" class="lbl-g">one verdict per item</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="170" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="54" cy="206" r="20"/></g><text x="54" y="214" text-anchor="middle" class="num">4</text><text x="200" y="236" text-anchor="middle" class="lbl-b">Write the gap report</text><text x="190" y="270" text-anchor="middle" class="lbl-g">every gap, item by item</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="170" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="414" cy="206" r="20"/></g><text x="414" y="214" text-anchor="middle" class="num">5</text><text x="560" y="236" text-anchor="middle" class="lbl-b">Write the design</text><text x="550" y="270" text-anchor="middle" class="lbl-g">tenants, layers, owners</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="170" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="774" cy="206" r="20"/></g><text x="774" y="214" text-anchor="middle" class="num">6</text><text x="920" y="236" text-anchor="middle" class="lbl-b">Grade six entries</text><text x="910" y="270" text-anchor="middle" class="lbl-g">from the artifacts</text></g>
-</svg>
-  <div class="pageno">M3·07</div>
-</section>
-
-<section class="divider">
-  <h2 class="t">Where the upstream work happens</h2>
-  <p class="s">who decides, and where it is written down</p>
-  <div class="pageno">M3·08</div>
-</section>
-
-<section>
-  <h2 class="t">SIGs own code; working groups close</h2>
-  <p class="s">three working groups this course tracks</p>
-<table class="cmp">
-<tr><th>Group</th><th>Kind</th><th>Status</th><th>What it covers here</th></tr>
-<tr><td>SIGs</td><td>Special Interest Group</td><td>standing</td><td>own code, and decide how each API group changes</td></tr>
-<tr><td>WG Serving</td><td>working group, across SIGs</td><td>concluded February 2026</td><td>sponsored the Gateway API Inference Extension; DRA was one of its workstreams</td></tr>
-<tr><td>WG Batch</td><td>working group, across SIGs</td><td>active</td><td><code>Job</code>, JobSet and Kueue work</td></tr>
-<tr><td>AI Gateway Working Group</td><td>working group, across SIGs</td><td>chartered September 2025; announced March 2026</td><td>how gateways in front of model servers should behave</td></tr>
-</table>
-  <div class="pageno">M3·09</div>
 </section>
 
 <section>
@@ -262,19 +187,29 @@ footer, header, hgroup, main, menu, nav, section {
 <svg viewBox="0 0 1100 250" role="img" aria-label="Three artifacts in the order they appear. A KEP in kubernetes/enhancements, its kep.yaml: what a SIG intends, the target stage and release. Then, once a release ships it, the feature gate’s page in kubernetes/website, whose frontmatter holds stage, defaultValue, fromVersion and toVersion: what each release shipped. Then the changelog in kubernetes/kubernetes, CHANGELOG-1.NN.md with a pull request per change: the exact change and the code that made it.">
 <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="30" width="300" height="190" rx="12"/></g><text x="170" y="70" text-anchor="middle" class="lbl-b">KEP</text><text x="170" y="100" text-anchor="middle" class="lbl-sm">kubernetes/enhancements</text><text x="170" y="130" text-anchor="middle" class="lbl-sm">kep.yaml</text><text x="170" y="160" text-anchor="middle" class="lbl-sm">what a SIG intends:</text><text x="170" y="190" text-anchor="middle" class="lbl-sm">target stage and release</text><g class="fragment"><g><path d="M320,125 L400,125" class="ar" marker-end="url(#ah)"/><text x="360" y="112" text-anchor="middle" class="lbl-g">ships</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="400" y="30" width="300" height="190" rx="12"/></g><text x="550" y="70" text-anchor="middle" class="lbl-b">Feature-gate page</text><text x="550" y="100" text-anchor="middle" class="lbl-sm">kubernetes/website</text><text x="550" y="130" text-anchor="middle" class="lbl-sm">stage, defaultValue,</text><text x="550" y="160" text-anchor="middle" class="lbl-sm">fromVersion, toVersion</text><text x="550" y="190" text-anchor="middle" class="lbl-sm">what each release shipped</text></g><g class="fragment"><g><path d="M700,125 L780,125" class="ar" marker-end="url(#ah)"/><text x="740" y="112" text-anchor="middle" class="lbl-g">the code</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="780" y="30" width="300" height="190" rx="12"/></g><text x="930" y="70" text-anchor="middle" class="lbl-b">Changelog</text><text x="930" y="100" text-anchor="middle" class="lbl-sm">kubernetes/kubernetes</text><text x="930" y="130" text-anchor="middle" class="lbl-sm">CHANGELOG-1.NN.md</text><text x="930" y="160" text-anchor="middle" class="lbl-sm">a pull request per change</text><text x="930" y="190" text-anchor="middle" class="lbl-sm">the exact change</text></g>
 </svg>
-  <div class="pageno">M3·10</div>
+  <div class="pageno">M3·02</div>
 </section>
 
 <section>
-  <h2 class="t">Participation, maintainership, ownership</h2>
-  <p class="s">“drives a feature” usually means the first</p>
+  <h2 class="t">A feature gate has a stage and a default</h2>
+  <p class="s">two separate fields; beta can still be off</p>
 <table class="cmp big">
-<tr><th>Role</th><th>What it means</th><th>Where you read it</th></tr>
-<tr><td>Participating in a SIG</td><td>showing up and contributing</td><td>the SIG’s pull requests and reviews</td></tr>
-<tr><td>Maintaining a project</td><td>merge rights in its repository</td><td>the repository’s <code>OWNERS</code> file</td></tr>
-<tr><td>Owning an API</td><td>the SIG decides how that API group changes</td><td>the <code>owning-sig</code> line in the KEP</td></tr>
+<tr><th>Feature</th><th>Stage</th><th>On by default?</th><th>Read from</th></tr>
+<tr><td>Dynamic Resource Allocation, <code>resource.k8s.io/v1</code></td><td class="ok">GA, Kubernetes 1.34</td><td class="ok">yes</td><td>the changelog and the gate’s page</td></tr>
+<tr><td>Group scheduling, <code>GenericWorkload</code></td><td>beta, 1.37</td><td class="hot">no</td><td>the gate’s <code>defaultValue</code></td></tr>
+<tr><td>Node lifecycle conditions</td><td>alpha, 1.37</td><td class="hot">no</td><td>the gate’s <code>stage</code></td></tr>
 </table>
-  <div class="pageno">M3·11</div>
+  <p class="note">The stage says how finished a feature is. The default says whether it is on in your cluster.</p>
+  <div class="pageno">M3·03</div>
+</section>
+
+<section>
+  <h2 class="t">Group scheduling in the core is gated</h2>
+  <p class="s">read the gate’s default before you plan on it</p>
+<svg viewBox="0 0 1100 330" role="img" aria-label="Workload and PodGroup objects at scheduling.k8s.io/v1beta1 are served only if the GenericWorkload feature gate is on; the gate is beta and off by default in Kubernetes 1.37; when it is on, kube-scheduler places the group all at once or not at all. Below the gate, two cases: most clusters keep the default, so the API is not served; the course’s base cluster turns the gate on, so the lab can read the API.">
+<g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="30" width="300" height="100" rx="12"/></g><text x="170" y="70" text-anchor="middle" class="lbl">Workload, PodGroup</text><text x="170" y="98" text-anchor="middle" class="lbl-sm">scheduling.k8s.io/v1beta1</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="400" y="30" width="300" height="100" rx="12"/></g><text x="550" y="70" text-anchor="middle" class="lbl">GenericWorkload gate</text><text x="550" y="98" text-anchor="middle" class="lbl-sm">beta, off by default in 1.37</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="780" y="30" width="300" height="100" rx="12"/></g><text x="930" y="62" text-anchor="middle" class="lbl">kube-scheduler</text><text x="930" y="88" text-anchor="middle" class="lbl-sm">places the group at once,</text><text x="930" y="114" text-anchor="middle" class="lbl-sm">or not at all</text><g><path d="M320,80 L400,80" class="ar" marker-end="url(#ah)"/><text x="360" y="66" text-anchor="middle" class="lbl-g">served if</text></g><g><path d="M700,80 L780,80" class="ar" marker-end="url(#ah)"/><text x="740" y="66" text-anchor="middle" class="lbl-g">when on</text></g><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="260" y="220" width="280" height="90" rx="12"/></g><text x="400" y="256" text-anchor="middle" class="lbl">most clusters</text><text x="400" y="284" text-anchor="middle" class="lbl-sm">default off: API not served</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="600" y="220" width="300" height="90" rx="12"/></g><text x="750" y="256" text-anchor="middle" class="lbl">the course’s base cluster</text><text x="750" y="284" text-anchor="middle" class="lbl-sm">turned on: read it in the lab</text><g><path d="M520,130 L420,220" class="ar" marker-end="url(#ah)"/><text x="440" y="172" text-anchor="middle" class="lbl-g">default</text></g><g><path d="M580,130 L700,220" class="ar" marker-end="url(#ah)"/><text x="690" y="172" text-anchor="middle" class="lbl-g">turned on</text></g>
+</svg>
+  <div class="pageno">M3·04</div>
 </section>
 
 <section>
@@ -284,13 +219,21 @@ footer, header, hgroup, main, menu, nav, section {
 <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="10" width="470" height="100" rx="12"/></g><text x="255" y="46" text-anchor="middle" class="lbl">Feature-gate frontmatter</text><text x="255" y="76" text-anchor="middle" class="lbl-sm">GenericWorkload: beta, defaultValue false, 1.37</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="130" width="470" height="100" rx="12"/></g><text x="255" y="166" text-anchor="middle" class="lbl">CRD served and storage versions</text><text x="255" y="196" text-anchor="middle" class="lbl-sm">sandboxes.agents.x-k8s.io: v1beta1, at v1.0.5</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="10 7"><rect x="20" y="250" width="470" height="100" rx="12"/></g><text x="255" y="286" text-anchor="middle" class="lbl">kep.yaml</text><text x="255" y="316" text-anchor="middle" class="lbl-sm">KEP 4671: stage stable, target v1.38</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="800" y="120" width="280" height="120" rx="12"/></g><text x="940" y="170" text-anchor="middle" class="lbl-b">a grade you</text><text x="940" y="202" text-anchor="middle" class="lbl-b">can defend</text><g><path d="M490,60 L800,150" class="ar" marker-end="url(#ah)"/><text x="640" y="82" text-anchor="middle" class="lbl-g">what a release shipped</text></g><g><path d="M490,180 L800,180" class="ar" marker-end="url(#ah)"/><text x="640" y="168" text-anchor="middle" class="lbl-g">what a cluster answers</text></g><g><path d="M490,300 L800,210" class="arg" marker-end="url(#ahg)"/><text x="680" y="300" text-anchor="middle" class="lbl-g">what a SIG intends: context only</text></g>
 </svg>
   <p class="prov" data-x313-provenance>Deep-dive run 1 of 2026-11-12, no cluster: kubernetes/website at 72786d43, kubernetes/enhancements at 91ac5bf5 and Agent Sandbox v1.0.5’s sandbox.yaml (pinned sha256); captures 02-gate-frontmatter.txt, 03-kep-yaml.txt and 05-crd-versions.txt.</p>
-  <div class="pageno">M3·12</div>
+  <div class="pageno">M3·05</div>
+</section>
+
+<section>
+  <h2 class="t">Lab: audit, then read the result</h2>
+  <p class="s">nothing is installed; every probe is read-only</p>
+<svg viewBox="0 0 1100 300" role="img" aria-label="Four lab parts revealed one at a time: create the base cluster with no addons; read the 15 requirements of the 1.37 checklist; probe the cluster read-only, one requirement at a time; read a finished gap report to see what the audit adds up to.">
+<g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="54" cy="56" r="20"/></g><text x="54" y="64" text-anchor="middle" class="num">1</text><text x="200" y="86" text-anchor="middle" class="lbl-b">Create the cluster</text><text x="190" y="120" text-anchor="middle" class="lbl-g">base profile, no addons</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="414" cy="56" r="20"/></g><text x="414" y="64" text-anchor="middle" class="num">2</text><text x="560" y="86" text-anchor="middle" class="lbl-b">Read the checklist</text><text x="550" y="120" text-anchor="middle" class="lbl-g">15 requirements, 1.37</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="20" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="774" cy="56" r="20"/></g><text x="774" y="64" text-anchor="middle" class="num">3</text><text x="920" y="86" text-anchor="middle" class="lbl-b">Probe the cluster</text><text x="910" y="120" text-anchor="middle" class="lbl-g">one requirement at a time</text></g><g class="fragment"><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="170" width="340" height="120" rx="12"/></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.4"><circle cx="54" cy="206" r="20"/></g><text x="54" y="214" text-anchor="middle" class="num">4</text><text x="200" y="236" text-anchor="middle" class="lbl-b">Read the audit result</text><text x="190" y="270" text-anchor="middle" class="lbl-g">a finished gap report</text></g></svg>
+  <div class="pageno">M3·06</div>
 </section>
 
 <section class="divider">
-  <h2 class="t">Alternatives to Kubernetes</h2>
+  <h2 class="t">When not to use Kubernetes</h2>
   <p class="s">each one is the right answer for some estate</p>
-  <div class="pageno">M3·13</div>
+  <div class="pageno">M3·07</div>
 </section>
 
 <section>
@@ -303,18 +246,8 @@ footer, header, hgroup, main, menu, nav, section {
 <tr><td>Managed ML platforms (Amazon SageMaker AI, Google Cloud managed training and prediction)</td><td>queues, places and changes capacity inside the provider's own control plane</td><td>one model behind one endpoint, where a managed service is the whole platform you need</td><td>you must run on your own hardware, or share accelerators across many teams under one quota</td></tr>
 <tr><td>Serverless GPU platforms (Cloud Run with GPUs, Azure Container Apps serverless GPUs)</td><td>changes capacity, scaling one GPU container to zero and back inside the provider</td><td>bursty inference from one container image that often sits idle, where scale-to-zero matters more than control</td><td>you need control of the accelerator, the node or the scheduler</td></tr>
 </table>
-  <p class="note">Generated from <code>docs/landscape.yaml</code>; the lesson’s brief carries all eight columns.</p>
-  <div class="pageno">M3·14</div>
-</section>
-
-<section>
-  <h2 class="t">HPC estates bridge rather than convert</h2>
-  <p class="s">Slurm users keep Slurm; one fleet to operate</p>
-<svg viewBox="0 0 1100 340" role="img" aria-label="Inside one Kubernetes cluster: slurm-operator, at slinky.slurm.net/v1beta1, creates Pods for Slurm’s own nodes from NodeSet objects. Pods that opt in by schedulerName are scheduled by slurm-bridge, a Kubernetes scheduler, which asks Slurm, and Slurm decides where they run. Slinky v1.2.4.">
-<g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="8 8"><rect x="10" y="10" width="1080" height="320" rx="16"/></g><text x="30" y="40" text-anchor="start" class="lbl-g">Kubernetes cluster</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="40" y="70" width="300" height="90" rx="12"/></g><text x="190" y="106" text-anchor="middle" class="lbl">slurm-operator</text><text x="190" y="134" text-anchor="middle" class="lbl-sm">slinky.slurm.net/v1beta1</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="70" width="340" height="90" rx="12"/></g><text x="670" y="106" text-anchor="middle" class="lbl">Slurm’s own nodes, as Pods</text><text x="670" y="134" text-anchor="middle" class="lbl-sm">from NodeSet objects</text><g><path d="M340,115 L500,115" class="ar" marker-end="url(#ah)"/><text x="420" y="102" text-anchor="middle" class="lbl-g">creates Pods</text></g><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="40" y="220" width="300" height="90" rx="12"/></g><text x="190" y="256" text-anchor="middle" class="lbl">Pods that opt in</text><text x="190" y="284" text-anchor="middle" class="lbl-sm">by schedulerName</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="440" y="220" width="260" height="90" rx="12"/></g><text x="570" y="256" text-anchor="middle" class="lbl">slurm-bridge</text><text x="570" y="284" text-anchor="middle" class="lbl-sm">a Kubernetes scheduler</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="840" y="220" width="220" height="90" rx="12"/></g><text x="950" y="256" text-anchor="middle" class="lbl">Slurm</text><text x="950" y="284" text-anchor="middle" class="lbl-sm">decides where they run</text><g><path d="M340,265 L440,265" class="ar" marker-end="url(#ah)"/><text x="390" y="252" text-anchor="middle" class="lbl-g">scheduled by</text></g><g><path d="M700,265 L840,265" class="ar" marker-end="url(#ah)"/><text x="770" y="252" text-anchor="middle" class="lbl-g">asks</text></g>
-</svg>
-  <p class="note">Slinky v1.2.4 (2026-10-28), API <code>slinky.slurm.net/v1beta1</code>; vendor-governed by SchedMD.</p>
-  <div class="pageno">M3·15</div>
+  <p class="note">Generated from <code>docs/landscape.yaml</code>; the reference landscape page carries the full table.</p>
+  <div class="pageno">M3·08</div>
 </section>
 
 <section>
@@ -323,7 +256,7 @@ footer, header, hgroup, main, menu, nav, section {
 <svg viewBox="0 0 1100 360" role="img" aria-label="Four questions revealed in order, each with the answer it points to. How many teams share the accelerators: several points to Kubernetes with a queueing layer such as Kueue. Does the same fleet serve models as well as train them: yes means Kubernetes earns its cost, while pure batch fits Slurm. How many models behind how many endpoints: dozens is a platform problem, while one model fits a managed endpoint. Who will operate it: with no team, a managed platform, paid in money and lock-in.">
 <g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="8" width="460" height="74" rx="12"/></g><text x="250" y="38" text-anchor="middle" class="lbl">How many teams share</text><text x="250" y="66" text-anchor="middle" class="lbl">the accelerators?</text><g><path d="M480,45 L640,45" class="ar" marker-end="url(#ah)"/><text x="560" y="34" text-anchor="middle" class="lbl-g">several</text></g><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="8" width="440" height="74" rx="12"/></g><text x="860" y="38" text-anchor="middle" class="lbl-sm">Kubernetes, with a queueing</text><text x="860" y="64" text-anchor="middle" class="lbl-sm">layer such as Kueue</text><g class="fragment"><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="96" width="460" height="74" rx="12"/></g><text x="250" y="126" text-anchor="middle" class="lbl">Does the same fleet serve</text><text x="250" y="154" text-anchor="middle" class="lbl">models as well as train them?</text><g><path d="M480,133 L640,133" class="ar" marker-end="url(#ah)"/><text x="560" y="122" text-anchor="middle" class="lbl-g">yes</text></g><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="96" width="440" height="74" rx="12"/></g><text x="860" y="126" text-anchor="middle" class="lbl-sm">Kubernetes earns its cost;</text><text x="860" y="152" text-anchor="middle" class="lbl-sm">pure batch fits Slurm</text></g><g class="fragment"><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="184" width="460" height="74" rx="12"/></g><text x="250" y="214" text-anchor="middle" class="lbl">How many models, behind</text><text x="250" y="242" text-anchor="middle" class="lbl">how many endpoints?</text><g><path d="M480,221 L640,221" class="ar" marker-end="url(#ah)"/><text x="560" y="210" text-anchor="middle" class="lbl-g">dozens</text></g><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="184" width="440" height="74" rx="12"/></g><text x="860" y="214" text-anchor="middle" class="lbl-sm">a platform problem; one model</text><text x="860" y="240" text-anchor="middle" class="lbl-sm">fits a managed endpoint</text></g><g class="fragment"><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="272" width="460" height="74" rx="12"/></g><text x="250" y="316" text-anchor="middle" class="lbl">Who will operate it?</text><g><path d="M480,309 L640,309" class="ar" marker-end="url(#ah)"/><text x="560" y="298" text-anchor="middle" class="lbl-g">no team</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="272" width="440" height="74" rx="12"/></g><text x="860" y="302" text-anchor="middle" class="lbl-sm">a managed platform, paid in</text><text x="860" y="328" text-anchor="middle" class="lbl-sm">money and lock-in</text></g>
 </svg>
-  <div class="pageno">M3·16</div>
+  <div class="pageno">M3·09</div>
 </section>
 
 <section>
@@ -332,26 +265,27 @@ footer, header, hgroup, main, menu, nav, section {
 <table class="cmp big">
 <tr><th>Estate</th><th>Why the control plane does not pay</th><th>What fits instead</th></tr>
 <tr><td>One team on a static cluster</td><td>little to share, so a multi-tenant control plane adds cost</td><td>the team’s own scheduler, such as Ray on its own cluster</td></tr>
-<tr><td>Pure HPC batch, nothing served</td><td>no long-lived services, rollouts or request routing to run</td><td>Slurm, which has run batch on fixed estates for decades</td></tr>
+<tr><td>Pure batch on fixed machines, nothing served</td><td>no long-lived services, rollouts or request routing to run</td><td>Slurm, which has run batch on fixed estates for decades</td></tr>
 <tr><td>One model behind one endpoint</td><td>one model with steady traffic is not a platform problem</td><td>a managed endpoint, or a single server</td></tr>
 </table>
-  <div class="pageno">M3·17</div>
+  <div class="pageno">M3·10</div>
 </section>
 
 <section class="divider">
-  <h2 class="t">The AI conformance programme</h2>
+  <h2 class="t">AI conformance</h2>
   <p class="s">what it certifies, and what it does not</p>
-  <div class="pageno">M3·18</div>
+  <div class="pageno">M3·11</div>
 </section>
 
 <section>
   <h2 class="t">What the programme certifies</h2>
   <p class="s">per product, per configuration, per version</p>
-<svg viewBox="0 0 1100 270" role="img" aria-label="A vendor platform, one product at one configuration and one Kubernetes version, already Kubernetes-conformant, files a self-assessment against the checklist in cncf/k8s-ai-conformance, which is reviewed; if accepted, that product, configuration and version is a certified platform. Below, the engineer: nothing leads to you: the programme certifies nothing about you.">
+<svg class="fragment" viewBox="0 0 1100 270" role="img" aria-label="A vendor platform, one product at one configuration and one Kubernetes version, already Kubernetes-conformant, files a self-assessment against the checklist in cncf/k8s-ai-conformance, which is reviewed; if accepted, that product, configuration and version is a certified platform. Below, the engineer: nothing leads to you: the programme certifies nothing about you.">
 <g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="20" width="300" height="130" rx="12"/></g><text x="170" y="54" text-anchor="middle" class="lbl-b">vendor platform</text><text x="170" y="80" text-anchor="middle" class="lbl-sm">one product, configuration</text><text x="170" y="106" text-anchor="middle" class="lbl-sm">and Kubernetes version,</text><text x="170" y="132" text-anchor="middle" class="lbl-sm">Kubernetes-conformant first</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="400" y="20" width="300" height="130" rx="12"/></g><text x="550" y="62" text-anchor="middle" class="lbl-b">the checklist</text><text x="550" y="92" text-anchor="middle" class="lbl-sm">cncf/k8s-ai-conformance</text><text x="550" y="122" text-anchor="middle" class="lbl-sm">reviewed self-assessment</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="780" y="20" width="300" height="130" rx="12"/></g><text x="930" y="62" text-anchor="middle" class="lbl-b">certified platform</text><text x="930" y="92" text-anchor="middle" class="lbl-sm">that product, configuration</text><text x="930" y="122" text-anchor="middle" class="lbl-sm">and version only</text><g><path d="M320,85 L400,85" class="ar" marker-end="url(#ah)"/><text x="360" y="72" text-anchor="middle" class="lbl-g">files</text></g><g><path d="M700,85 L780,85" class="ar" marker-end="url(#ah)"/><text x="740" y="72" text-anchor="middle" class="lbl-g">accepted</text></g><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6" stroke-dasharray="10 7"><rect x="400" y="185" width="300" height="75" rx="12"/></g><text x="550" y="216" text-anchor="middle" class="lbl">you, the engineer</text><text x="550" y="244" text-anchor="middle" class="lbl-sm">not certified by this programme</text>
 </svg>
-  <p class="stmt">CNCF’s Certified Kubernetes AI Conformance certifies platforms, not people. It is not a Kubernetes certification for you, and no AI-specific Kubernetes certification for engineers exists.</p>
-  <div class="pageno">M3·19</div>
+  <p class="stmt">CNCF’s Certified Kubernetes AI Conformance certifies platforms, not people. It is not a Kubernetes certification for you, and no AI-specific Kubernetes certification for engineers exists. None is available today, and CNCF lists two as coming soon.</p>
+  <p class="prov" data-x313-provenance>Source for the last sentence: CNCF’s catalogue of certifications for individuals, read on 2026-12-08.</p>
+  <div class="pageno">M3·12</div>
 </section>
 
 <section>
@@ -367,30 +301,17 @@ footer, header, hgroup, main, menu, nav, section {
 <tr><td>operator</td><td>1</td><td>0</td></tr>
 <tr class="total"><td>15 requirements</td><td>8</td><td>7</td></tr>
 </table>
-  <p class="prov" data-x313-provenance>Read from docs/AIConformance-1.37.yaml in cncf/k8s-ai-conformance at commit c64e5bc8085da207715df96e458f2c6585c9f53e on 2026-11-10. Lab run 1 of 2026-11-12 printed the same counts (capture 03-kar-list.txt).</p>
-  <div class="pageno">M3·20</div>
+  <p class="prov" data-x313-provenance>Read from docs/AIConformance-1.37.yaml in cncf/k8s-ai-conformance at commit c64e5bc8085da207715df96e458f2c6585c9f53e on 2026-11-10. Lab run 3 of 2026-11-18 printed the same counts (capture 03-kar-list.txt).</p>
+  <div class="pageno">M3·13</div>
 </section>
 
 <section>
-  <h2 class="t">One item across four checklists</h2>
-  <p class="s">the device-allocation item, by Kubernetes version</p>
-<svg viewBox="0 0 1100 230" role="img" aria-label="Four checklist versions in a row. The device-allocation support item is SHOULD in the 1.33 checklist, raised to MUST in 1.34, kept as MUST in 1.35, and removed from 1.36 on.">
-<g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="50" width="190" height="120" rx="12"/></g><text x="115" y="98" text-anchor="middle" class="lbl">1.33 checklist</text><text x="115" y="132" text-anchor="middle" class="lbl-b">SHOULD</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="300" y="50" width="190" height="120" rx="12"/></g><text x="395" y="98" text-anchor="middle" class="lbl">1.34 checklist</text><text x="395" y="132" text-anchor="middle" class="lbl-b">MUST</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="580" y="50" width="190" height="120" rx="12"/></g><text x="675" y="98" text-anchor="middle" class="lbl">1.35 checklist</text><text x="675" y="132" text-anchor="middle" class="lbl-b">MUST</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="860" y="50" width="190" height="120" rx="12"/></g><text x="955" y="98" text-anchor="middle" class="lbl">1.36 checklist</text><text x="955" y="132" text-anchor="middle" class="lbl-b">item absent</text><g><path d="M210,110 L300,110" class="ar" marker-end="url(#ah)"/><text x="255" y="96" text-anchor="middle" class="lbl-g">raised</text></g><g><path d="M490,110 L580,110" class="ar" marker-end="url(#ah)"/><text x="535" y="96" text-anchor="middle" class="lbl-g">kept</text></g><g><path d="M770,110 L860,110" class="ar" marker-end="url(#ah)"/><text x="815" y="96" text-anchor="middle" class="lbl-g">removed</text></g>
-</svg>
-  <p class="note">It left the list because the API it asked for, <code>resource.k8s.io</code>, is part of core Kubernetes.</p>
-  <p class="prov" data-x313-provenance>Read from docs/AIConformance-1.33.yaml to -1.36.yaml in cncf/k8s-ai-conformance at commit c64e5bc8085da207715df96e458f2c6585c9f53e on 2026-11-10.</p>
-  <div class="pageno">M3·21</div>
-</section>
-
-<section>
-  <h2 class="t">Certified submission directories</h2>
-  <p class="s">directories count certifications, not vendors</p>
-<svg viewBox="0 0 1100 300" role="img" aria-label="Two dated counts of certified submission directories in the programme’s repository: 19 at the last commit on or before 2025-11-30, and 31 at the last commit on or before 2026-03-31. A product certified at two Kubernetes versions has two directories, so the counts are certifications, not products or vendors.">
-<g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="80" y="30" width="380" height="180" rx="12"/></g><text x="270" y="110" text-anchor="middle" class="num" style="font-size:72px">19</text><text x="270" y="150" text-anchor="middle" class="lbl-sm">submission directories</text><text x="270" y="178" text-anchor="middle" class="lbl-sm">last commit on or before 2025-11-30</text><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="640" y="30" width="380" height="180" rx="12"/></g><text x="830" y="110" text-anchor="middle" class="num" style="font-size:72px">31</text><text x="830" y="150" text-anchor="middle" class="lbl-sm">submission directories</text><text x="830" y="178" text-anchor="middle" class="lbl-sm">last commit on or before 2026-03-31</text><g><path d="M460,120 L640,120" class="ar" marker-end="url(#ah)"/><text x="550" y="106" text-anchor="middle" class="lbl-g">four months</text></g><text x="550" y="268" text-anchor="middle" class="lbl">a product certified at two Kubernetes versions has two directories</text>
-</svg>
-  <p class="note">Launched at KubeCon North America in November 2025, as the trade press reported it at the time.</p>
-  <p class="prov" data-x313-provenance>cncf/k8s-ai-conformance trees at 050129d (the last commit on or before 2025-11-30) and 8cf2c6c (the last on or before 2026-03-31), depth-two directories under v1.NN/, read 2026-11-10.</p>
-  <div class="pageno">M3·22</div>
+  <h2 class="t">A base cluster against the checklist</h2>
+  <p class="s">nothing installed, so nothing met</p>
+<svg viewBox="0 0 1100 340" role="img" aria-label="The 15 requirements of the 1.37 checklist, read against a base cluster with no addons, split into three verdicts. Verifiable here: 9, each one answered with a gap. Not verifiable on this cluster: 4, because they need an accelerator, a driver or a fast network. Not applicable: 2, with a written justification."><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="120" width="260" height="100" rx="12"/></g><text x="150" y="160" text-anchor="middle" class="lbl-b">15 requirements</text><text x="150" y="192" text-anchor="middle" class="lbl-sm">the 1.37 checklist</text><g class="fragment"><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="10" width="580" height="90" rx="12"/></g><text x="790" y="46" text-anchor="middle" class="lbl-b">verifiable here: 9</text><text x="790" y="76" text-anchor="middle" class="lbl-sm">each one answered with a gap</text><g><path d="M280,150 L500,55" class="ar" marker-end="url(#ah)"/><text x="380" y="86" text-anchor="middle" class="lbl-g">the API answers</text></g></g><g class="fragment"><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="125" width="580" height="90" rx="12"/></g><text x="790" y="161" text-anchor="middle" class="lbl-b">not verifiable on this cluster: 4</text><text x="790" y="191" text-anchor="middle" class="lbl-sm">needs an accelerator, a driver or a fast network</text><g><path d="M280,170 L500,170" class="ar" marker-end="url(#ah)"/><text x="390" y="160" text-anchor="middle" class="lbl-g">needs hardware</text></g></g><g class="fragment"><g filter="url(#rough)" fill="#f6f6f6" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="240" width="580" height="90" rx="12"/></g><text x="790" y="276" text-anchor="middle" class="lbl-b">not applicable: 2</text><text x="790" y="306" text-anchor="middle" class="lbl-sm">with a written justification</text><g><path d="M280,190 L500,285" class="ar" marker-end="url(#ah)"/><text x="350" y="266" text-anchor="middle" class="lbl-g">does not apply</text></g></g></svg>
+  <p class="note">Headline gap: resource.k8s.io/v1 is served, but no driver publishes a ResourceSlice.</p>
+  <p class="prov" data-x313-provenance>Lab run 3 of 2026-11-18: a fresh grid-core at SIZE=8 with no addons, kind v0.33.0, Kubernetes v1.37.0, one control-plane node and one worker; captures 11-gap-report-table.txt, 04-audit-accelerators.txt and 08-audit-security.txt.</p>
+  <div class="pageno">M3·14</div>
 </section>
 
 <section>
@@ -403,126 +324,13 @@ footer, header, hgroup, main, menu, nav, section {
 <tr><td>What is vendor marketing</td><td>the submission is the vendor’s self-assessment, reviewed against the checklist; “certified for AI” means one product, one configuration, one version</td></tr>
 <tr><td>What it does not guarantee</td><td>portability between certified platforms, performance, tenant isolation, support, your own version and configuration, or anything about you</td></tr>
 </table>
-  <div class="pageno">M3·23</div>
-</section>
-
-<section>
-  <h2 class="t">A base cluster against the checklist</h2>
-  <p class="s">nothing installed, so nothing met</p>
-<svg viewBox="0 0 1100 340" role="img" aria-label="The 15 requirements of the 1.37 checklist, read against a base cluster with no addons, split into three verdicts. Verifiable here: 9, each one answered with a gap. Not verifiable on this cluster: 4, because they need an accelerator, a driver or a fast network. Not applicable: 2, with a written justification.">
-<g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="120" width="260" height="100" rx="12"/></g><text x="150" y="160" text-anchor="middle" class="lbl-b">15 requirements</text><text x="150" y="192" text-anchor="middle" class="lbl-sm">the 1.37 checklist</text><g filter="url(#rough)" fill="#f8cecc" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="10" width="580" height="90" rx="12"/></g><text x="790" y="46" text-anchor="middle" class="lbl-b">verifiable here: 9</text><text x="790" y="76" text-anchor="middle" class="lbl-sm">each one answered with a gap</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="125" width="580" height="90" rx="12"/></g><text x="790" y="161" text-anchor="middle" class="lbl-b">not verifiable on this cluster: 4</text><text x="790" y="191" text-anchor="middle" class="lbl-sm">needs an accelerator, a driver or a fast network</text><g filter="url(#rough)" fill="#f6f6f6" stroke="#1e1e1e" stroke-width="2.6"><rect x="500" y="240" width="580" height="90" rx="12"/></g><text x="790" y="276" text-anchor="middle" class="lbl-b">not applicable: 2</text><text x="790" y="306" text-anchor="middle" class="lbl-sm">with a written justification</text><g><path d="M280,150 L500,55" class="ar" marker-end="url(#ah)"/><text x="380" y="86" text-anchor="middle" class="lbl-g">the API answers</text></g><g><path d="M280,170 L500,170" class="ar" marker-end="url(#ah)"/><text x="390" y="160" text-anchor="middle" class="lbl-g">needs hardware</text></g><g><path d="M280,190 L500,285" class="ar" marker-end="url(#ah)"/><text x="350" y="266" text-anchor="middle" class="lbl-g">does not apply</text></g>
-</svg>
-  <p class="note">Headline gap: <code>resource.k8s.io/v1</code> is served, but no driver publishes a <code>ResourceSlice</code>.</p>
-  <p class="prov" data-x313-provenance>Lab run 1 of 2026-11-12: a fresh grid-core at SIZE=8 with no addons, kind v0.33.0, Kubernetes v1.37.0, one control-plane node and one worker; captures 11-gap-report-table.txt, 04-audit-accelerators.txt and 08-audit-security.txt.</p>
-  <div class="pageno">M3·24</div>
+  <div class="pageno">M3·15</div>
 </section>
 
 <section class="divider">
-  <h2 class="t">The ecosystem, graded by evidence</h2>
-  <p class="s">three marks per entry, criteria printed first</p>
-  <div class="pageno">M3·25</div>
-</section>
-
-<section>
-  <h2 class="t">Three marks and their criteria</h2>
-  <p class="s">read the criteria before the grades</p>
-<table class="cmp small">
-<tr><th>Mark</th><th>Value</th><th>Definition</th></tr>
-<tr><td class="mark" rowspan="3">Maturity</td><td><code>shipped-and-stable</code></td><td>a GA or <code>v1</code> API served at a named release tag, or a project at 1.0 or later with a stable API.</td></tr>
-<tr><td><code>shipped-and-immature</code></td><td>an alpha or beta API group, a beta feature gate that is off by default, or a release of a project before 1.0.</td></tr>
-<tr><td><code>announced-or-roadmap</code></td><td>no release artifact exists.</td></tr>
-<tr><td class="mark" rowspan="3">Recommendation</td><td><code>bet-on-it</code></td><td><code>shipped-and-stable</code>, AND governed upstream (a Kubernetes SIG or the CNCF), AND taught as a lab in this course.</td></tr>
-<tr><td><code>pilot-it</code></td><td>shipped but immature, or governed by a vendor with a released artifact.</td></tr>
-<tr><td><code>read-it-fluently</code></td><td>announced, taught only as a BRIEF here, or outside this course's install path.</td></tr>
-<tr><td class="mark" rowspan="3">Evidence grade</td><td><code>verified</code></td><td>the fact was read from the artifact the ledger entry names.</td></tr>
-<tr><td><code>cited</code></td><td>the fact rests on a published source that was read but not independently reproduced, such as a product page or a press release.</td></tr>
-<tr><td><code>unverified</code></td><td>this course pins no version for the entry, so its release cell sends you to the project's own releases page.</td></tr>
-</table>
-  <p class="note">Printed from <code>docs/landscape.yaml</code>, the same words as the lesson.</p>
-  <div class="pageno">M3·26</div>
-</section>
-
-<section>
-  <h2 class="t">An entry that meets two definitions</h2>
-  <p class="s">how the definitions are applied</p>
-<table class="cmp small">
-<tr><th>How the definitions are applied</th></tr>
-<tr><td>Where an entry meets both maturity definitions, the API it serves decides. A <code>v1</code> API in a project still numbered 0.x is <code>shipped-and-stable</code> (LeaderWorkerSet serves <code>leaderworkerset.x-k8s.io/v1</code> at v0.11.1), and a 1.0 project serving an alpha or beta API is <code>shipped-and-immature</code> (kagent v1.0.0 serves <code>api.kagent.dev/v1alpha3</code>). An entry with several APIs is graded by the least settled one a workload has to use.</td></tr>
-<tr><td>The project's release number decides only for an entry that serves no Kubernetes API of its own.</td></tr>
-<tr><td>An entry with no public release artifact you can open at a version, such as a commercial product, a managed cloud service or a certification programme, is graded <code>announced-or-roadmap</code>. This axis grades what you can read at a version, not whether a vendor sells the product today.</td></tr>
-<tr><td>Where an entry meets both the <code>pilot-it</code> and the <code>read-it-fluently</code> definitions, <code>read-it-fluently</code> applies, because this course gives you no lab to pilot it from.</td></tr>
-</table>
-  <div class="pageno">M3·27</div>
-</section>
-
-<section data-x313-landscape>
-  <h2 class="t">Graded: APIs, operators and schedulers</h2>
-  <p class="s">entries 1–15 of 30, generated from the data</p>
-<table class="cmp grade">
-<tr><th>Entry</th><th>Maturity</th><th>Recommendation</th></tr>
-<tr><td>Dynamic Resource Allocation (DRA)</td><td class="m-stable">shipped-and-stable</td><td class="r-bet">bet-on-it</td></tr>
-<tr><td>Workload and PodGroup gang scheduling</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>JobSet</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>LeaderWorkerSet</td><td class="m-stable">shipped-and-stable</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>InferencePool</td><td class="m-stable">shipped-and-stable</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Agent Sandbox</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>NVIDIA GPU DRA driver</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Kueue</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>Volcano</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>KAI Scheduler</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Apache YuniKorn</td><td class="m-stable">shipped-and-stable</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Armada</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>NVIDIA Run:ai</td><td class="m-announced">announced-or-roadmap</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Grove</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Slinky (slurm-operator and slurm-bridge)</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-</table>
-  <div class="pageno">M3·28</div>
-</section>
-
-<section data-x313-landscape>
-  <h2 class="t">Graded: engines, serving and alternatives</h2>
-  <p class="s">entries 16–30 of 30, generated from the data</p>
-<table class="cmp grade">
-<tr><th>Entry</th><th>Maturity</th><th>Recommendation</th></tr>
-<tr><td>Slurm</td><td class="m-stable">shipped-and-stable</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Ray on Kubernetes (KubeRay)</td><td class="m-stable">shipped-and-stable</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>Kubeflow Trainer</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>vLLM</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>SGLang</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>NVIDIA Dynamo</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>LMCache</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>KServe</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>llm-d</td><td class="m-immature">shipped-and-immature</td><td class="r-pilot">pilot-it</td></tr>
-<tr><td>kagent</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>agentgateway</td><td class="m-immature">shipped-and-immature</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Certified Kubernetes AI Conformance</td><td class="m-announced">announced-or-roadmap</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Ray on its own cluster</td><td class="m-stable">shipped-and-stable</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Managed ML platforms (Amazon SageMaker AI, Google Cloud managed training and prediction)</td><td class="m-announced">announced-or-roadmap</td><td class="r-read">read-it-fluently</td></tr>
-<tr><td>Serverless GPU platforms (Cloud Run with GPUs, Azure Container Apps serverless GPUs)</td><td class="m-announced">announced-or-roadmap</td><td class="r-read">read-it-fluently</td></tr>
-</table>
-  <p class="note">Generated from <code>docs/landscape.yaml</code>; each grade’s ledger entry and date are in the lesson’s Evidence column.</p>
-  <div class="pageno">M3·29</div>
-</section>
-
-<section>
-  <h2 class="t">One brief schema, five categories</h2>
-  <p class="s">the pattern later modules repeat</p>
-<table class="cmp small">
-<tr><th>Decision brief</th><th>Entries compared</th><th>Goes deeper in</th></tr>
-<tr><td>Batch scheduling and queueing</td><td>Kueue, Volcano, KAI Scheduler, Apache YuniKorn, Armada, NVIDIA Run:ai, Grove</td><td>M5.7</td></tr>
-<tr><td>HPC and Kubernetes bridges</td><td>Slinky, Slurm</td><td>M5.7</td></tr>
-<tr><td>Distributed compute frameworks</td><td>Ray on Kubernetes, Kubeflow Trainer</td><td>M7.6</td></tr>
-<tr><td>Inference engines and runtime layers</td><td>vLLM, SGLang, NVIDIA Dynamo, LMCache</td><td>M8.8 and M9.5</td></tr>
-<tr><td>Alternatives to Kubernetes for AI workloads</td><td>Slurm, Ray on its own cluster, Managed ML platforms, Serverless GPU platforms</td><td>M5.7 for Slurm and M7.6 for Ray</td></tr>
-</table>
-  <p class="note">Eight columns in every brief: owns which mechanism, governance, API and release, Kubernetes integration surface, choose when, do not choose when, in this course, evidence.</p>
-  <div class="pageno">M3·30</div>
-</section>
-
-<section class="divider">
-  <h2 class="t">The platform design document</h2>
+  <h2 class="t">A platform design</h2>
   <p class="s">three tenants, one owner per layer</p>
-  <div class="pageno">M3·31</div>
+  <div class="pageno">M3·16</div>
 </section>
 
 <section>
@@ -534,22 +342,7 @@ footer, header, hgroup, main, menu, nav, section {
 <tr><td><code>data</code></td><td>batch dataset preparation</td><td>data preparation</td><td>lowest; may be interrupted and resumed</td></tr>
 <tr><td><code>product</code></td><td>models served to users, and the agents built on them</td><td>inference; agents</td><td>highest; capacity must be there when traffic arrives</td></tr>
 </table>
-  <div class="pageno">M3·32</div>
-</section>
-
-<section>
-  <h2 class="t">Six sections of the design document</h2>
-  <p class="s">what the document records, in order</p>
-<table class="cmp">
-<tr><th>Section</th><th>What it records</th></tr>
-<tr><td>Tenants</td><td>who the tenants are, what each runs, and its priority</td></tr>
-<tr><td>Workload classes</td><td>the four classes from Module 2, which tenant runs each, and what each needs</td></tr>
-<tr><td>Capabilities</td><td>today’s status from the gap report, and the module that delivers each missing one</td></tr>
-<tr><td>Architecture by layer</td><td>every layer of the platform, its components and one owner</td></tr>
-<tr><td>Ownership boundaries</td><td>where the platform team stops and the teams it serves start</td></tr>
-<tr><td>Decisions deferred</td><td>what this module does not decide, and where: tenant quota goes to Module 5</td></tr>
-</table>
-  <div class="pageno">M3·33</div>
+  <div class="pageno">M3·17</div>
 </section>
 
 <section>
@@ -567,44 +360,7 @@ footer, header, hgroup, main, menu, nav, section {
 <tr><td><code>agents</code></td><td>sandbox templates, tool servers, RBAC, egress policy</td><td><code>platform</code>; agents owned by <code>product</code></td></tr>
 <tr><td><code>observability</code></td><td>Prometheus rules, dashboards, chargeback queries</td><td><code>platform</code></td></tr>
 </table>
-  <div class="pageno">M3·34</div>
-</section>
-
-<section class="divider">
-  <h2 class="t">Confidential and sovereign AI workloads</h2>
-  <p class="s">advanced brief: where the protection stops</p>
-  <div class="pageno">M3·35</div>
-</section>
-
-<section>
-  <h2 class="t">What a confidential mode protects</h2>
-  <p class="s">workload data on the accelerator, under conditions</p>
-<svg viewBox="0 0 1100 340" role="img" aria-label="A node holds a host, its CPU and memory, and an accelerator in a confidential mode holding protected workload data; data travels from the host to the accelerator along the data path. The control plane still schedules and watches the Pod, and still sees its metadata, its scheduling and its logs. Six conditions sit beside it: accelerator mode, firmware, attestation flow, driver stack, data path and the declared threat model.">
-<g filter="url(#rough)" fill="none" stroke="#757575" stroke-width="2.2" stroke-dasharray="8 8"><rect x="10" y="10" width="560" height="320" rx="16"/></g><text x="30" y="40" text-anchor="start" class="lbl-g">node</text><g filter="url(#rough)" fill="none" stroke="#1e1e1e" stroke-width="2.6"><rect x="40" y="80" width="220" height="110" rx="12"/></g><text x="150" y="120" text-anchor="middle" class="lbl">host</text><text x="150" y="148" text-anchor="middle" class="lbl-sm">CPU and memory</text><text x="150" y="176" text-anchor="middle" class="lbl-sm">trusted execution?</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="330" y="80" width="220" height="110" rx="12"/></g><text x="440" y="120" text-anchor="middle" class="lbl">accelerator</text><text x="440" y="148" text-anchor="middle" class="lbl-sm">in confidential mode</text><text x="440" y="176" text-anchor="middle" class="lbl-sm">protected data</text><g><path d="M260,135 L330,135" class="ar" marker-end="url(#ah)"/><text x="295" y="170" text-anchor="middle" class="lbl-g">data path</text></g><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="10" width="340" height="150" rx="12"/></g><text x="910" y="46" text-anchor="middle" class="lbl">control plane</text><text x="910" y="74" text-anchor="middle" class="lbl-sm">still sees: Pod metadata,</text><text x="910" y="102" text-anchor="middle" class="lbl-sm">scheduling decisions</text><text x="910" y="130" text-anchor="middle" class="lbl-sm">and logs</text><g><path d="M740,110 L552,132" class="ar" marker-end="url(#ah)"/><text x="650" y="100" text-anchor="middle" class="lbl-g">schedules and watches</text></g><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="620" y="200" width="460" height="130" rx="12"/></g><text x="850" y="236" text-anchor="middle" class="lbl">subject to</text><text x="850" y="262" text-anchor="middle" class="lbl-sm">accelerator mode · firmware</text><text x="850" y="288" text-anchor="middle" class="lbl-sm">attestation flow · driver stack</text><text x="850" y="314" text-anchor="middle" class="lbl-sm">data path · declared threat model</text>
-</svg>
-  <p class="note">GPU confidential-computing modes can reduce host visibility into protected workload data, subject to accelerator mode, firmware, attestation flow, driver stack, data path and declared threat model. They do not make the Kubernetes platform confidential.</p>
-  <div class="pageno">M3·36</div>
-</section>
-
-<section>
-  <h2 class="t">Five decisions for a confidential tenant</h2>
-  <p class="s">none of them is a product choice</p>
-<table class="cmp">
-<tr><th>Decision</th><th>The question it answers</th></tr>
-<tr><td>Host trusted execution</td><td>does the CPU side of the node also run in a trusted execution environment?</td></tr>
-<tr><td>Attestation</td><td>are keys released per session after the workload proves its state, and who runs the service that checks the proof?</td></tr>
-<tr><td>Cost</td><td>what does the mode cost in throughput and operational effort, on your own workload?</td></tr>
-<tr><td>Data residency</td><td>where may the data and the model physically sit?</td></tr>
-<tr><td>Air gap</td><td>must the platform run with no outside network?</td></tr>
-</table>
-  <p class="note">Write the threat model first: whom you protect the data from, and whom you still have to trust.</p>
-  <div class="pageno">M3·37</div>
-</section>
-
-<section class="divider">
-  <h2 class="t">Where ownership sits</h2>
-  <p class="s">one owner per mechanism</p>
-  <div class="pageno">M3·38</div>
+  <div class="pageno">M3·18</div>
 </section>
 
 <section>
@@ -613,17 +369,17 @@ footer, header, hgroup, main, menu, nav, section {
 <svg viewBox="0 0 1100 340" role="img" aria-label="Five owners, each with one labelled arrow to what it owns. DRA allocates a device to a claim, by attribute. Kueue queues and admits batch work under quota, deciding when a workload starts. The Gateway API implementation routes inference requests to model-server endpoints. CNCF publishes the requirements of the AI conformance checklist. The platform team decides the tenants, the quota and the capability list.">
 <g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="30" y="8" width="240" height="50" rx="12"/></g><text x="150" y="41" text-anchor="middle" class="lbl">DRA</text><g><path d="M270,33 L690,33" class="ar" marker-end="url(#ah)"/><text x="480" y="24" text-anchor="middle" class="lbl-g">allocates a device to a claim, by attribute</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="690" y="8" width="380" height="50" rx="12"/></g><text x="880" y="41" text-anchor="middle" class="lbl">a ResourceClaim’s device</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="30" y="74" width="240" height="50" rx="12"/></g><text x="150" y="107" text-anchor="middle" class="lbl">Kueue</text><g><path d="M270,99 L690,99" class="ar" marker-end="url(#ah)"/><text x="480" y="90" text-anchor="middle" class="lbl-g">queues and admits batch work under quota</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="690" y="74" width="380" height="50" rx="12"/></g><text x="880" y="107" text-anchor="middle" class="lbl">when a workload starts</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="30" y="140" width="240" height="50" rx="12"/></g><text x="150" y="173" text-anchor="middle" class="lbl">Gateway API</text><g><path d="M270,165 L690,165" class="ar" marker-end="url(#ah)"/><text x="480" y="156" text-anchor="middle" class="lbl-g">routes inference requests</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="690" y="140" width="380" height="50" rx="12"/></g><text x="880" y="173" text-anchor="middle" class="lbl">model-server endpoints</text><g filter="url(#rough)" fill="#e1d5e7" stroke="#1e1e1e" stroke-width="2.6"><rect x="30" y="206" width="240" height="50" rx="12"/></g><text x="150" y="239" text-anchor="middle" class="lbl">CNCF</text><g><path d="M270,231 L690,231" class="ar" marker-end="url(#ah)"/><text x="480" y="222" text-anchor="middle" class="lbl-g">publishes the requirements</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="690" y="206" width="380" height="50" rx="12"/></g><text x="880" y="239" text-anchor="middle" class="lbl">the AI conformance checklist</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="30" y="272" width="240" height="50" rx="12"/></g><text x="150" y="305" text-anchor="middle" class="lbl">platform</text><g><path d="M270,297 L690,297" class="ar" marker-end="url(#ah)"/><text x="480" y="288" text-anchor="middle" class="lbl-g">decides</text></g><g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="690" y="272" width="380" height="50" rx="12"/></g><text x="880" y="305" text-anchor="middle" class="lbl">tenants, quota, capability list</text>
 </svg>
-  <div class="pageno">M3·39</div>
+  <div class="pageno">M3·19</div>
 </section>
 
 <section>
   <h2 class="t">Technical summary</h2>
   <p class="s">objects, decision criteria, what the lab showed</p>
-<svg viewBox="0 0 1100 350" role="img" aria-label="Three columns. Objects and artifacts introduced: ResourceSlice and ResourceClaim, Workload and PodGroup, the KEP, the feature-gate page and the changelog, CRD served and storage versions, the 1.37 conformance checklist, and the design document. Decision criteria: the four questions in order; three marks with criteria first; the served API decides maturity; the programme certifies platforms, not people; a threat model before a mode; one owner per mechanism. What the lab showed: 15 requirements, 8 MUST and 7 SHOULD; 9 verifiable, every one a gap; 4 not verifiable and 2 not applicable; the headline, no ResourceSlice; six entries graded from their sources; nothing installed.">
-<g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="10" width="340" height="330" rx="12"/></g><text x="190" y="48" text-anchor="middle" class="lbl-b">Objects and artifacts</text><text x="190" y="96" text-anchor="middle" class="lbl-sm">ResourceSlice, ResourceClaim</text><text x="190" y="138" text-anchor="middle" class="lbl-sm">Workload, PodGroup</text><text x="190" y="180" text-anchor="middle" class="lbl-sm">KEP, gate page, changelog</text><text x="190" y="222" text-anchor="middle" class="lbl-sm">CRD served, storage versions</text><text x="190" y="264" text-anchor="middle" class="lbl-sm">the 1.37 checklist</text><text x="190" y="306" text-anchor="middle" class="lbl-sm">the design document</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="10" width="340" height="330" rx="12"/></g><text x="550" y="48" text-anchor="middle" class="lbl-b">Decision criteria</text><text x="550" y="96" text-anchor="middle" class="lbl-sm">four questions, in order</text><text x="550" y="138" text-anchor="middle" class="lbl-sm">three marks, criteria first</text><text x="550" y="180" text-anchor="middle" class="lbl-sm">the served API decides</text><text x="550" y="222" text-anchor="middle" class="lbl-sm">platforms, not people</text><text x="550" y="264" text-anchor="middle" class="lbl-sm">threat model before a mode</text><text x="550" y="306" text-anchor="middle" class="lbl-sm">one owner per mechanism</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="10" width="340" height="330" rx="12"/></g><text x="910" y="48" text-anchor="middle" class="lbl-b">What the lab showed</text><text x="910" y="96" text-anchor="middle" class="lbl-sm">15 items: 8 MUST, 7 SHOULD</text><text x="910" y="138" text-anchor="middle" class="lbl-sm">9 verifiable, each a gap</text><text x="910" y="180" text-anchor="middle" class="lbl-sm">4 not verifiable, 2 n/a</text><text x="910" y="222" text-anchor="middle" class="lbl-sm">headline: no ResourceSlice</text><text x="910" y="264" text-anchor="middle" class="lbl-sm">six entries graded</text><text x="910" y="306" text-anchor="middle" class="lbl-sm">nothing installed</text>
+<svg viewBox="0 0 1100 350" role="img" aria-label="Three columns. Objects and artifacts introduced: the KEP, the feature-gate page and the changelog, the stage and default of a gate, the 1.37 conformance checklist, the gap report read in the lab, and how a platform design is laid out. Decision criteria: stage and default are separate; grade on what shipped, not on a target; the four questions in order; the programme certifies platforms, not people; one owner per mechanism. What the lab showed: 15 requirements, 8 MUST and 7 SHOULD; 9 verifiable, every one a gap; 4 not verifiable and 2 not applicable; the headline, no ResourceSlice; nothing installed.">
+<g filter="url(#rough)" fill="#dae8fc" stroke="#1e1e1e" stroke-width="2.6"><rect x="20" y="10" width="340" height="330" rx="12"/></g><text x="190" y="48" text-anchor="middle" class="lbl-b">Objects and artifacts</text><text x="190" y="96" text-anchor="middle" class="lbl-sm">KEP, gate page, changelog</text><text x="190" y="138" text-anchor="middle" class="lbl-sm">gate stage and default</text><text x="190" y="180" text-anchor="middle" class="lbl-sm">the 1.37 checklist</text><text x="190" y="222" text-anchor="middle" class="lbl-sm">the gap report</text><text x="190" y="264" text-anchor="middle" class="lbl-sm">a platform design</text><g filter="url(#rough)" fill="#d5e8d4" stroke="#1e1e1e" stroke-width="2.6"><rect x="380" y="10" width="340" height="330" rx="12"/></g><text x="550" y="48" text-anchor="middle" class="lbl-b">Decision criteria</text><text x="550" y="96" text-anchor="middle" class="lbl-sm">stage and default differ</text><text x="550" y="138" text-anchor="middle" class="lbl-sm">grade what shipped</text><text x="550" y="180" text-anchor="middle" class="lbl-sm">four questions, in order</text><text x="550" y="222" text-anchor="middle" class="lbl-sm">platforms, not people</text><text x="550" y="264" text-anchor="middle" class="lbl-sm">one owner per mechanism</text><g filter="url(#rough)" fill="#ffe6cc" stroke="#1e1e1e" stroke-width="2.6"><rect x="740" y="10" width="340" height="330" rx="12"/></g><text x="910" y="48" text-anchor="middle" class="lbl-b">What the lab showed</text><text x="910" y="96" text-anchor="middle" class="lbl-sm">15 items: 8 MUST, 7 SHOULD</text><text x="910" y="138" text-anchor="middle" class="lbl-sm">9 verifiable, each a gap</text><text x="910" y="180" text-anchor="middle" class="lbl-sm">4 not verifiable, 2 n/a</text><text x="910" y="222" text-anchor="middle" class="lbl-sm">headline: no ResourceSlice</text><text x="910" y="264" text-anchor="middle" class="lbl-sm">nothing installed</text>
 </svg>
-  <p class="prov" data-x313-provenance>Lab run 1 of 2026-11-12: a fresh grid-core at SIZE=8 with no addons, kind v0.33.0, Kubernetes v1.37.0, one control-plane node and one worker; captures 03-kar-list.txt and 11-gap-report-table.txt. Checklist counts from cncf/k8s-ai-conformance at commit c64e5bc8085da207715df96e458f2c6585c9f53e.</p>
-  <div class="pageno">M3·40</div>
+  <p class="prov" data-x313-provenance>Lab run 3 of 2026-11-18: a fresh grid-core at SIZE=8 with no addons, kind v0.33.0, Kubernetes v1.37.0, one control-plane node and one worker; captures 03-kar-list.txt and 11-gap-report-table.txt. Checklist counts from cncf/k8s-ai-conformance at commit c64e5bc8085da207715df96e458f2c6585c9f53e.</p>
+  <div class="pageno">M3·20</div>
 </section>
 
 </div></div>
